@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The Little Memory House · 童话收藏岛</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap');
+:root{--ink:#4e5146;--muted:#858b78;--paper:#fff9e9;--sage:#829d78;--rose:#e6a9a0;--gold:#d5ae69;--line:#e6dfc8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dcebdc;color:var(--ink);font-family:'DM Sans','Noto Serif SC',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#cde6d3,#f5e7c9)}#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.grain{position:absolute;inset:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.top{position:absolute;z-index:4;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.topright{pointer-events:auto}.brand{background:#fffaf1d9;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:17px;padding:10px 15px;box-shadow:0 8px 30px #5d60451c}.brand small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:9px;color:#9b927f}.brand strong{font:500 17px 'Noto Serif SC',serif}.topright{display:flex;gap:7px}.pill{padding:10px 13px;border-radius:99px;background:#fffaf1dc;border:1px solid #fff;backdrop-filter:blur(10px);font-size:12px;box-shadow:0 5px 18px #5d60451a}.pill.active{background:#657d65;color:white}.hint{position:absolute;z-index:3;left:50%;top:85px;transform:translateX(-50%);padding:8px 14px;background:#fffaf1d9;border:1px solid #fff;border-radius:99px;backdrop-filter:blur(10px);font-size:11px;color:#7c776b;white-space:nowrap;box-shadow:0 4px 20px #5552}.bottom{position:absolute;z-index:4;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:7px;border-radius:17px;background:#fffaf0df;border:1px solid #fff;box-shadow:0 10px 35px #4c48321c;backdrop-filter:blur(14px);max-width:calc(100% - 18px)}.nav{white-space:nowrap;padding:9px 13px;border-radius:11px;background:transparent;font-size:12px;color:#777365}.nav.active{background:#e8e2d3;color:#514e43}.panel{position:absolute;z-index:6;right:15px;top:82px;width:min(355px,calc(100vw - 25px));max-height:calc(100% - 150px);overflow:auto;background:#fffaf1f2;border:1px solid #fff;border-radius:19px;padding:16px;box-shadow:0 16px 50px #45412c2b;backdrop-filter:blur(18px);display:none}.panel.show{display:block}.panel h2{font:500 18px 'Noto Serif SC',serif;margin:0 0 5px}.sub{font-size:11px;color:var(--muted);line-height:1.65}.slotlist{display:grid;gap:8px;margin-top:13px}.slotrow{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:9px;background:#f8f3e8;border:1px solid #e9dfcf;border-radius:12px;padding:7px}.slotrow img,.thumbempty{width:76px;height:64px;object-fit:cover;border-radius:8px;background:#e9e1d4}.thumbempty{display:grid;place-items:center;color:#a79c88;font-size:20px}.slotrow b{display:block;font-size:11px;font-weight:500}.slotrow small{font-size:10px;color:#9a9284}.mini{padding:7px 9px;border-radius:9px;background:#e9e2d5;font-size:11px}.field{display:block;margin-top:10px;font-size:11px;color:#817a6c}.field input,.field textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #ded5c5;border-radius:9px;background:#fffdf8;color:var(--ink);outline:none}.field textarea{min-height:68px;resize:vertical}.action{padding:9px 11px;border-radius:10px;background:#71846c;color:white;font-size:11px;margin-top:11px}.action.secondary{background:#ece6d9;color:#625c50}.action.danger{background:#ead8d2;color:#805b55}.actions{display:flex;gap:7px;flex-wrap:wrap}.modal{position:absolute;z-index:10;inset:0;background:#27271fb5;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}.modal.show{display:flex}.photo-card{width:min(800px,96vw);max-height:91vh;background:#f8f3e8;border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:15px;box-shadow:0 25px 80px #0005;position:relative}.photo-card img{width:100%;height:min(68vh,650px);object-fit:contain;background:#e8e0d2;border-radius:10px}.photo-info{padding:25px 12px 12px;align-self:center}.photo-info h2{font:500 23px 'Noto Serif SC',serif;margin:0 0 10px}.photo-info p{font-size:12px;line-height:1.85;color:#827a6d;white-space:pre-wrap}.close{position:absolute;right:10px;top:8px;border-radius:50%;width:32px;height:32px;background:#e9e2d5;font-size:18px}.toast{position:absolute;z-index:12;bottom:78px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:99px;background:#514f45;color:#fff;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}.toast.show{opacity:1}.welcome{position:absolute;z-index:3;left:17px;bottom:80px;max-width:240px;background:#fffaf1d9;padding:12px 15px;border-radius:15px;border:1px solid #fff;backdrop-filter:blur(10px);font:12px/1.7 'Noto Serif SC',serif;color:#706c60}.welcome strong{display:block;font-size:15px;font-weight:500}.badge{display:inline-block;padding:3px 7px;background:#e8e2d3;border-radius:99px;font-size:9px;color:#7b7668;margin-top:4px}.hidden{display:none!important}
+@media(max-width:650px){.top{top:9px;left:9px;right:9px}.brand{padding:8px 10px}.brand strong{font-size:13px}.pill{padding:8px 9px;font-size:10px}.hint{top:66px;font-size:9px}.bottom{bottom:8px;gap:1px}.nav{padding:8px 9px;font-size:10px}.welcome{left:9px;bottom:64px;max-width:178px;font-size:10px;padding:9px 11px}.panel{top:62px;right:7px;max-height:calc(100% - 120px)}.photo-card{grid-template-columns:1fr;gap:5px;max-height:94vh;overflow:auto}.photo-card img{height:49vh}.photo-info{padding:8px}.photo-info h2{font-size:19px}}
+</style>
+</head>
+<body><main class="app"><canvas id="scene"></canvas><div class="grain"></div>
+<header class="top"><div class="brand"><small>my little archive · since forever</small><strong>The Little Memory House · V3</strong></div><div class="topright"><button class="pill" id="editBtn">✎ 编辑小屋</button><button class="pill" id="shareBtn">↗ 导出观赏版</button></div></header>
+<div class="hint" id="hint">斜俯视探索 · 点击门廊、房间和收藏摆件</div>
+<div class="welcome" id="welcome"><strong>欢迎回家。</strong>这里收藏着那些曾经让你心动的瞬间。点击小屋或下方房间，开始慢慢逛吧。<div class="badge">A tiny world of memories</div></div>
+<nav class="bottom"><button class="nav active" data-room="garden">✿ 花园</button><button class="nav" data-room="living">⌂ 客厅</button><button class="nav" data-room="studio">♡ 手作室</button><button class="nav" data-room="attic">☾ 阁楼</button></nav>
+<aside class="panel" id="panel"><h2>小屋布置与收藏</h2><div class="sub" id="panelSub">选择一个位置，上传拍立得并记录偶像、日期和当时的故事。数据保存在当前浏览器。</div><div class="slotlist" id="slotlist"></div><div id="editor" class="hidden"><div class="sub" style="margin-top:13px">正在编辑：<b id="editingSlotName"></b></div><label class="field">拍立得图片<input id="photoFile" type="file" accept="image/*"></label><label class="field">照片标题<input id="photoTitleInput" maxlength="80" placeholder="例如：第一次见面的那天"></label><label class="field">偶像 / 团体<input id="idolInput" maxlength="80" placeholder="偶像或团体名称"></label><label class="field">日期<input id="dateInput" type="date"></label><label class="field">回忆备注<textarea id="noteInput" maxlength="1200" placeholder="写下一点当时的记忆……"></textarea></label><div class="actions"><button class="action" id="saveRecord">保存这份回忆</button><button class="action secondary" id="cancelEdit">取消</button><button class="action danger" id="deleteRecord">移除此照片</button></div></div><div class="actions"><button class="action secondary" id="exportBackup">导出备份</button><button class="action secondary" id="importBackup">导入备份</button><button class="action secondary" id="closePanel">收起</button></div><input id="importFile" type="file" accept="application/json" class="hidden"></aside>
+<div class="modal" id="modal"><div class="photo-card"><button class="close" id="closeModal">×</button><img id="bigPhoto" alt="拍立得"><div class="photo-info"><h2 id="bigTitle">一张小小的回忆</h2><p id="bigMeta"></p><p id="bigNote"></p></div></div></div><div class="toast" id="toast"></div></main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const PUBLIC_MODE=false;
+const EMBEDDED_RECORDS={};
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#dfe8df');scene.fog=new THREE.Fog('#dfe8df',22,48);
+const camera=new THREE.OrthographicCamera(-10,10,7,-7,.1,100);camera.position.set(13,16,17);camera.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight('#fff8e9','#87947d',2.1));const sun=new THREE.DirectionalLight('#fff0d6',2.3);sun.position.set(-8,15,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=18;sun.shadow.camera.bottom=-18;scene.add(sun);
+const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const M={grass:mat('#a9ba96'),grass2:mat('#bdc99f'),wood:mat('#967052'),wood2:mat('#c29a70'),wall:mat('#f3eadb'),roof:mat('#8e7769'),roof2:mat('#a88b78'),pink:mat('#d8aaa4'),cream:mat('#fff7e9'),sage:mat('#899d82'),dark:mat('#5e5146'),gold:mat('#c5a46e'),blue:mat('#b7cbd0'),soil:mat('#88775e')};
+const world=new THREE.Group();scene.add(world);const garden=new THREE.Group();world.add(garden);const rooms={};const interactive=[];let records={};let currentRoom='garden',editing=false,selectedSlot=null,drag=null,orbit=0,zoom=1;
+const slotDefs=[
+['花园邮箱','garden','mail'],['门廊留言板','garden','porch'],['客厅相框墙','living','wall'],['窗边记忆瓶','living','window'],['手作室展示架','studio','shelf'],['缝纫桌小相册','studio','desk'],['阁楼星星墙','attic','stars'],['阁楼收藏箱','attic','trunk']
+];
+function addMesh(parent,geo,material,pos,rot){const m=new THREE.Mesh(geo,material);m.position.set(...pos);if(rot)m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cube(parent,pos,size,material){return addMesh(parent,new THREE.BoxGeometry(...size),material,pos)}
+function sphere(parent,pos,r,material){return addMesh(parent,new THREE.IcosahedronGeometry(r,1),material,pos)}
+function cone(parent,pos,r,h,material,rot=[0,0,0]){return addMesh(parent,new THREE.ConeGeometry(r,h,4),material,pos,rot)}
+function cylinder(parent,pos,r,h,material){return addMesh(parent,new THREE.CylinderGeometry(r,r,h,16),material,pos)}
+function clickable(mesh,slot,room){mesh.userData.slot=slot;mesh.userData.room=room;interactive.push(mesh);return mesh}
+function tree(parent,x,z,s=1){
+  cylinder(parent,[x,.55*s,z],.15*s,1.1*s,M.wood);
+  const greens=['#78956f','#8eaa7b','#a6b98a'];
+  sphere(parent,[x,1.42*s,z],.82*s,mat(greens[(Math.abs(Math.round(x+z))%3)]));
+  sphere(parent,[x-.42*s,1.12*s,z+.1*s],.52*s,mat('#9db58a'));
+  sphere(parent,[x+.4*s,1.2*s,z-.08*s],.48*s,mat('#b3c393'));
+}
+function flower(parent,x,z,color){cylinder(parent,[x,.13,z],.025,.25,M.sage);for(let i=0;i<5;i++){let a=i*Math.PI*2/5;sphere(parent,[x+Math.cos(a)*.11,.3,z+Math.sin(a)*.11],.09,mat(color))}sphere(parent,[x,.3,z],.055,M.gold)}
+function fence(parent,x,z,len,alongX=true){for(let i=0;i<=len;i++){let px=x+(alongX?i*.55:0),pz=z+(alongX?0:i*.55);cube(parent,[px,.35,pz],[.08,.7,.08],M.cream)}cube(parent,[x+(alongX?len*.275:0),.52,z+(alongX?0:len*.275)],[alongX?len*.55+.1:.08,.09,alongX?.08:len*.55+.1],M.wood2)}
+// garden landscape
+cube(garden,[0,-.28,0],[23,.5,19],M.grass);
+for(let i=0;i<34;i++){let x=((i*37)%190)/10-9.5,z=((i*53)%150)/10-7.5;if(Math.abs(x)<4.4&&Math.abs(z)<3.5)continue;flower(garden,x,z,['#e8c4b9','#f4e4b8','#e6e8d9','#d5b9ce'][i%4])}
+for(let i=0;i<7;i++){tree(garden,-9+i*3, -7.8,.8+(i%3)*.13);tree(garden,-10+i*3,7.9,.75)}
+fence(garden,-8,-8,28,true);fence(garden,-8,8,28,true);fence(garden,-8,-8,28,false);fence(garden,8,-8,28,false);
+fence(garden,8,-8,28,false);
+// Storybook details: a tiny pond, stepping-stone path, mushrooms and lanterns.
+const pond=addMesh(garden,new THREE.CylinderGeometry(1.35,1.5,.12,7),mat('#91b9b4'),[6,.02,3]);
+pond.rotation.y=.2;
+for(let i=0;i<5;i++){
+  const mx=-7.2+i*.55, mz=4.7+(i%2)*.35;
+  cylinder(garden,[mx,.18,mz],.13,.34,mat('#f0e6d0'));
+  cone(garden,[mx,.48,mz],.28,.48,mat(i%2?'#df9c91':'#d8b86e'));
+}
+for(const [x,z] of [[-7,1],[7,-3],[5,6]]){
+  cylinder(garden,[x,.55,z],.08,1.1,M.wood);
+  sphere(garden,[x,1.18,z],.2,M.gold);
+}
+
+// stepping stones
+for(let i=0;i<6;i++){let s=addMesh(garden,new THREE.CylinderGeometry(.48,.48,.09,8),mat('#d8cdb8'),[-.1,.02,5.4-i*.95]);s.rotation.y=.3}
+// cottage base and walls, roof is separate roof planes so cutaway rooms can be explored
+const house=new THREE.Group();garden.add(house);
+cube(house,[0,.18,0],[8.2,.55,6.5],M.wood);
+cube(house,[0,1.65,-3.05],[8.1,3.1,.22],M.wall);cube(house,[-3.95,1.65,0],[.2,3.1,6.2],M.wall);cube(house,[3.95,1.65,0],[.2,3.1,6.2],M.wall);
+cube(house,[0,3.05,3.05],[8.1,.25,.22],M.wall);
+// cottage roof two pitched planes and beams
+const roofL=addMesh(house,new THREE.BoxGeometry(4.55,.22,7),M.roof,[-2,3.25,0],[0,0,-.48]);
+const roofR=addMesh(house,new THREE.BoxGeometry(4.55,.22,7),M.roof2,[2,3.25,0],[0,0,.48]);
+cube(house,[0,4.35,0],[.2,.2,7],M.wood2);
+// Little crooked chimney and a dormer window give the cottage a fairytale silhouette.
+cube(house,[-2.9,4.05,-1.7],[.62,1.35,.62],M.wood);
+cube(house,[-2.9,4.72,-1.7],[.78,.16,.78],M.rose);
+const dormer= new THREE.Group();house.add(dormer);
+cube(dormer,[0,3.55,-2.45],[1.25,1.15,.18],M.wall);
+const dormerRoof=addMesh(dormer,new THREE.ConeGeometry(.95,.72,4),M.rose,[0,4.25,-2.4],[0,Math.PI/4,0]);
+cube(dormer,[0,3.55,-2.32],[.58,.66,.06],M.blue);
+cube(dormer,[0,3.55,-2.27],[.06,.7,.05],M.cream);
+
+for(let x=-3.5;x<=3.6;x+=1.15){cube(house,[x,3.15,0],[.09,.15,6.8],M.wood2)}
+// front porch and door
+cube(house,[0,.15,3.85],[3.3,.28,1.5],M.wood2);cube(house,[0,1.25,3.18],[1.25,2.2,.12],M.wood);cube(house,[0,1.25,3.1],[1.05,1.95,.08],M.rose);
+sphere(house,[.42,1.2,3.02],.07,M.gold);
+clickable(cube(house,[0,.32,3.8],[2.6,.12,1.1],M.cream),'porch','garden');
+// windows
+for(let x of [-2.65,2.65]){cube(house,[x,1.9,-2.9],[1.25,1.35,.12],M.wood2);cube(house,[x,1.9,-2.82],[1.05,1.15,.05],M.blue);cube(house,[x,1.9,-2.77],[.07,1.2,.05],M.cream);cube(house,[x,1.9,-2.76],[1.1,.07,.05],M.cream)}
+// flower boxes
+for(let x of [-2.65,2.65]){cube(house,[x,1.12,-2.65],[1.4,.22,.3],M.wood2);for(let j=0;j<4;j++)flower(house,x-.48+j*.32, -2.5,['#d9a8a0','#e9d5a5'][j%2])}
+// mailbox
+cube(garden,[-5,.7,2.6],[.8,.8,.55],M.wood2);cube(garden,[-5,1.15,2.6],[.9,.12,.6],M.rose);clickable(cube(garden,[-5,.8,2.28],[.65,.35,.06],M.cream),'mail','garden');
+// porch board
+clickable(cube(house,[1.35,1.55,3.2],[.95,.8,.12],M.gold),'porch','garden');
+// Rooms use cutaway walls and a fixed high isometric camera
+function roomBase(id,floorColor){const g=new THREE.Group();scene.add(g);rooms[id]=g;cube(g,[0,-.25,0],[8.2,.45,6.5],mat(floorColor));cube(g,[0,1.45,-3.12],[8.2,2.9,.18],M.wall);cube(g,[-4,1.45,0],[.18,2.9,6.4],M.wall);cube(g,[4,1.45,0],[.18,2.9,6.4],M.wall);return g}
+const living=roomBase('living','#9b795f'),studio=roomBase('studio','#a58b72'),attic=roomBase('attic','#9a8a7c');
+function rug(g,x,z,w,d,color){cube(g,[x,-.005,z],[w,.06,d],mat(color))}
+function shelf(g,x,z){cube(g,[x,1.15,z],[.45,2.2,.65],M.wood);for(let y of [.45,1.1,1.75])cube(g,[x, y,z+.36],[.55,.08,.08],M.wood2)}
+function photoDisplay(g,slot,x,y,z,w=1.15,h=.85){cube(g,[x,y,z],[w+.22,h+.22,.15],M.wood2);const face=cube(g,[x,y,z+.09],[w,h,.035],M.cream);clickable(face,slot,g===living?'living':g===studio?'studio':'attic');face.userData.photoSurface=true}
+rug(living,0,.3,5.6,4.5,'#d9b9ad');cube(living,[-1,.55,1.55],[2.4,1.0,.9],mat('#c6b7a5'));cube(living,[-1,1.05,1.88],[2.4,.8,.28],mat('#c6b7a5'));cube(living,[.8,.55,.45],[1.6,.14,.95],M.wood2);shelf(living,3,-1.9);photoDisplay(living,'wall',-.6,2.15,-2.95,1.65,1.05);photoDisplay(living,'window',2.0,1.9,-2.95,.85,1.1);cube(living,[-2.7,1.55,-2.92],[1.0,1.5,.12],M.blue);for(let i=0;i<3;i++)cube(living,[2.75,.55+i*.48,-1.5],[.5,.32,.16],mat(['#d8aaa2','#c7d0b5','#e7d5a8'][i]));
+rug(studio,0,.4,5.6,4.5,'#d8c5b1');cube(studio,[0,.85,.4],[2.8,.16,1.3],M.wood2);for(let x of [-1.2,1.2])for(let z of [-.1,.9])cube(studio,[x,.35,z],[.12,.85,.12],M.wood);shelf(studio,-3,-1.8);photoDisplay(studio,'shelf',-2.2,2.1,-2.95,1.45,.95);photoDisplay(studio,'desk',.2,1.85,-2.95,1.35,.9);cylinder(studio,[1.8,.25,-1.3],.48,.22,M.cream);cube(studio,[2.8,.55,1.3],[.8,1.1,.8],M.rose);
+rug(attic,0,.3,5.6,4.5,'#c9b9a9');for(let x=-3;x<=3;x+=1.5)cube(attic,[x,2.5,0],[.13,.16,6],M.wood);cube(attic,[1.8,.45,1.25],[1.55,.8,1.15],M.wood);cube(attic,[1.8,.88,1.25],[1.62,.12,1.2],M.wood2);photoDisplay(attic,'stars',-1.0,2.1,-2.95,1.5,1.0);photoDisplay(attic,'trunk',1.7,1.9,-2.95,1.15,.85);
+const displayMeshes=interactive.filter(m=>m.userData.photoSurface);
+function makePhotoMat(data){const tex=new THREE.TextureLoader().load(data);tex.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshBasicMaterial({map:tex})}
+function refreshPhotos(){for(const m of displayMeshes){let r=records[m.userData.slot];m.material=r?.image?makePhotoMat(r.image):M.cream}}
+function focusCamera(room){const pos=room==='garden'?[13,16,17]:room==='attic'?[10,14,15]:[10,13,15];camera.position.set(...pos);camera.lookAt(0,room==='garden'?.2:0,0);camera.zoom=room==='garden'?.95:1.15;camera.updateProjectionMatrix()}
+function setRoom(id){currentRoom=id;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.room===id));document.querySelector('#welcome').classList.toggle('hidden',id!=='garden');document.querySelector('#hint').textContent=id==='garden'?'童话花园 · 点击门廊或邮箱，也可进入房间':'俯视探索 · 点击展示架、相框和收藏箱查看拍立得';garden.visible=id==='garden';house.visible=id==='garden';Object.entries(rooms).forEach(([k,g])=>g.visible=k===id);focusCamera(id)}
+// raycasting and pointer orbit
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};canvas.setPointerCapture?.(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.lastX,dy=e.clientY-drag.lastY;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>5)drag.moved=true;if(drag.moved){camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),-dx*.003);camera.lookAt(0,0,0)}drag.lastX=e.clientX;drag.lastY=e.clientY});
+canvas.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const targets=interactive.filter(o=>o.visible&&o.userData.room===currentRoom);const hits=raycaster.intersectObjects(targets,false);if(hits.length){let slot=hits[0].object.userData.slot;if(currentRoom==='garden'&&slot==='porch'){setRoom('living')}else if(slot)openSlot(slot)}}drag=null});
+canvas.addEventListener('wheel',e=>{camera.zoom=Math.max(.72,Math.min(1.7,camera.zoom+(e.deltaY<0?.08:-.08)));camera.updateProjectionMatrix()},{passive:true});
+// local IndexedDB storage; public snapshot is embedded and read-only
+const DB='little-memory-house-v2';
+function openDB(){return new Promise((resolve,reject)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore('data');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+async function save(){if(PUBLIC_MODE)return;let db=await openDB();db.transaction('data','readwrite').objectStore('data').put(records,'records')}
+async function load(){if(PUBLIC_MODE){records=EMBEDDED_RECORDS||{}}else{try{let db=await openDB();records=await new Promise((res,rej)=>{let q=db.transaction('data').objectStore('data').get('records');q.onsuccess=()=>res(q.result||{});q.onerror=()=>rej(q.error)})}catch{records={}}}refreshPhotos();renderSlots()}
+const panel=document.querySelector('#panel'),list=document.querySelector('#slotlist'),editor=document.querySelector('#editor');
+function renderSlots(){list.innerHTML='';slotDefs.forEach(([label,room,key])=>{let r=records[key]||records[label];let row=document.createElement('div');row.className='slotrow';let thumb=r?.image?Object.assign(document.createElement('img'),{src:r.image}):Object.assign(document.createElement('div'),{className:'thumbempty',textContent:'＋'});let info=document.createElement('div');let b=document.createElement('b');b.textContent=label;let sm=document.createElement('small');sm.textContent=r?.title||'尚未收藏';info.append(b,sm);let btn=document.createElement('button');btn.className='mini';btn.textContent=PUBLIC_MODE?'浏览':'编辑';btn.onclick=()=>PUBLIC_MODE?openSlot(key):editSlot(key,label);row.append(thumb,info,btn);list.append(row)})}
+function editSlot(key,label){selectedSlot=key;let r=records[key]||{};document.querySelector('#editingSlotName').textContent=label;document.querySelector('#photoTitleInput').value=r.title||'';document.querySelector('#idolInput').value=r.idol||'';document.querySelector('#dateInput').value=r.date||'';document.querySelector('#noteInput').value=r.note||'';document.querySelector('#photoFile').value='';editor.classList.remove('hidden')}
+document.querySelector('#saveRecord').onclick=async()=>{if(!selectedSlot)return;let old=records[selectedSlot]||{};let file=document.querySelector('#photoFile').files[0];let apply=async image=>{records[selectedSlot]={...old,image:image||old.image,title:document.querySelector('#photoTitleInput').value.trim()||'一张小小的回忆',idol:document.querySelector('#idolInput').value.trim(),date:document.querySelector('#dateInput').value,note:document.querySelector('#noteInput').value.trim()};await save();refreshPhotos();renderSlots();editor.classList.add('hidden');toast('这份回忆已经安放好了')};if(file){if(file.size>15*1024*1024){toast('单张图片请小于 15MB');return}let rd=new FileReader();rd.onload=()=>apply(rd.result);rd.readAsDataURL(file)}else if(old.image)apply(old.image);else toast('请先选择一张拍立得图片')};
+document.querySelector('#cancelEdit').onclick=()=>editor.classList.add('hidden');
+document.querySelector('#deleteRecord').onclick=async()=>{if(!selectedSlot)return;if(!confirm('确定从这个位置移除照片吗？'))return;delete records[selectedSlot];await save();refreshPhotos();renderSlots();editor.classList.add('hidden');toast('已移除这张照片')};
+function openSlot(key){let r=records[key];if(!r?.image){toast(editing?'请在编辑模式中为这里添加拍立得':'这里还留着一个等待回忆填满的位置');return}document.querySelector('#bigPhoto').src=r.image;document.querySelector('#bigTitle').textContent=r.title||'一张小小的回忆';document.querySelector('#bigMeta').textContent=[r.idol,r.date].filter(Boolean).join(' · ');document.querySelector('#bigNote').textContent=r.note||'有些闪闪发光的瞬间，值得被好好收藏。';document.querySelector('#modal').classList.add('show')}
+function toast(t){let el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
+if(PUBLIC_MODE){document.querySelector('#editBtn').classList.add('hidden');document.querySelector('#shareBtn').classList.add('hidden');document.querySelector('#panelSub').textContent='这是只读观赏版。你可以浏览照片和回忆，但无法修改收藏。';document.querySelector('#exportBackup').classList.add('hidden');document.querySelector('#importBackup').classList.add('hidden')}
+document.querySelector('#editBtn').onclick=()=>{if(PUBLIC_MODE)return;editing=!editing;panel.classList.toggle('show',editing);document.querySelector('#editBtn').classList.toggle('active',editing);document.querySelector('#editBtn').textContent=editing?'✓ 完成编辑':'✎ 编辑小屋';if(editing){editor.classList.add('hidden');renderSlots()}};
+document.querySelector('#closePanel').onclick=()=>{editing=false;panel.classList.remove('show');editor.classList.add('hidden');document.querySelector('#editBtn').classList.remove('active');document.querySelector('#editBtn').textContent='✎ 编辑小屋'};
+document.querySelector('#closeModal').onclick=()=>document.querySelector('#modal').classList.remove('show');document.querySelector('#modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>setRoom(b.dataset.room));
+document.querySelector('#exportBackup').onclick=()=>download('little-memory-house-backup.json',new Blob([JSON.stringify(records)],{type:'application/json'}));
+document.querySelector('#importBackup').onclick=()=>document.querySelector('#importFile').click();
+document.querySelector('#importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=async()=>{try{let data=JSON.parse(rd.result);if(!data||typeof data!=='object')throw Error();records=data;await save();refreshPhotos();renderSlots();toast('收藏备份导入成功')}catch{toast('备份文件无法读取')}};rd.readAsText(f)};
+document.querySelector('#shareBtn').onclick=()=>{let src=document.documentElement.outerHTML;src=src.replace('const PUBLIC_MODE=false;','const PUBLIC_MODE=true;').replace('const EMBEDDED_RECORDS={};','const EMBEDDED_RECORDS='+JSON.stringify(records).replace(/</g,'\\u003c')+';');download('the-little-memory-house-public.html',new Blob(['<!doctype html>\n'+src],{type:'text/html;charset=utf-8'}));toast('已生成只读观赏版 HTML；上传托管后即可分享')};
+window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.left=-10;camera.right=10;camera.top=7;camera.bottom=-7;camera.updateProjectionMatrix()});
+let tick=0;function animate(){requestAnimationFrame(animate);tick+=.006;for(let i=0;i<garden.children.length;i++){let o=garden.children[i];if(o.userData.slot==='mail')o.rotation.y=Math.sin(tick)*.025}renderer.render(scene,camera)}
+setRoom('garden');load();animate();
+</script>
+</body></html>
